@@ -1,0 +1,18 @@
+{
+  "web-slinger.min.js": {
+    "bytes": 7046,
+    "gzip": 3394
+  },
+  "lightning.min.js": {
+    "bytes": 8437,
+    "gzip": 3912
+  },
+  "frost.min.js": {
+    "bytes": 6541,
+    "gzip": 3182
+  },
+  "cursor-powers.min.js": {
+    "bytes": 22024,
+    "gzip": 8235
+  }
+}

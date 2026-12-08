@@ -1,0 +1,22 @@
+{
+  "name": "cursor-powers",
+  "version": "1.0.0",
+  "description": "Three free cursor effects for the web: Web Slinger, Lightning and Frost. One script tag, no dependencies.",
+  "license": "MIT",
+  "author": "AI by APE (https://adaptprogressevolve.com)",
+  "homepage": "https://adaptprogressevolve.com/resources/cursor-powers",
+  "repository": { "type": "git", "url": "git+https://github.com/StovBuilds/cursor-powers.git" },
+  "main": "dist/cursor-powers.min.js",
+  "module": "dist/cursor-powers.mjs",
+  "exports": {
+    ".": { "import": "./dist/cursor-powers.mjs", "default": "./dist/cursor-powers.min.js" },
+    "./web-slinger": "./dist/web-slinger.min.js",
+    "./lightning": "./dist/lightning.min.js",
+    "./frost": "./dist/frost.min.js"
+  },
+  "files": ["dist", "src", "README.md", "LICENSE"],
+  "sideEffects": true,
+  "keywords": ["cursor", "cursor-effect", "canvas", "animation", "lightning", "frost", "web", "vanilla-js"],
+  "scripts": { "build": "node tools/build.mjs" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}

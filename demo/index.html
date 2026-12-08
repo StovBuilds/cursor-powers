@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursor Powers demo</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0d1220;color:#e8ebf3;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center}
+  main{max-width:640px;padding:24px;display:grid;gap:20px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  button,a{font:600 15px system-ui;border-radius:10px;padding:10px 16px;border:1px solid #29334b;background:#1b2438;color:#e8ebf3;cursor:pointer;text-decoration:none}
+  button[aria-pressed="true"]{background:#f0b45c;color:#1d1405;border-color:transparent}
+</style>
+</head>
+<body>
+<main>
+  <h1>Cursor Powers</h1>
+  <p>Move the mouse and click around. Pick a cursor:</p>
+  <div class="row" id="pick">
+    <button data-fx="webSlinger" aria-pressed="true">Web Slinger</button>
+    <button data-fx="lightning" aria-pressed="false">Lightning</button>
+    <button data-fx="frost" aria-pressed="false">Frost</button>
+  </div>
+  <div class="row"><a href="#">A link</a><a href="#">Another link</a><button>A button</button></div>
+</main>
+<script src="../dist/cursor-powers.min.js"></script>
+<script>
+  let fx = CursorPowers.webSlinger()
+  document.getElementById('pick').addEventListener('click', e => {
+    const b = e.target.closest('button[data-fx]'); if (!b) return
+    fx.destroy(); fx = CursorPowers[b.dataset.fx]()
+    document.querySelectorAll('#pick button').forEach(x => x.setAttribute('aria-pressed', x === b))
+  })
+</script>
+</body>
+</html>
